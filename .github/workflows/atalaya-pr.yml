@@ -1,0 +1,12 @@
+# Atalaya: el título de cada PR sigue Conventional Commits y dice qué versión saldrá (patch/minor/major/ninguna).
+name: Atalaya PR
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  titulo:
+    uses: MikeSnow/atalaya/.github/workflows/pr.yml@main
