@@ -9,4 +9,4 @@ permissions: {}
 
 jobs:
   titulo:
-    uses: MikeSnow/atalaya/.github/workflows/pr.yml@main
+    uses: MikeSnow/atalaya-ci/.github/workflows/pr.yml@main
