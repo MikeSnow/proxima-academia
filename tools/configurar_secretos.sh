@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO=MikeSnow/proxima-academia
 [ -f keystore/proxima.jks ] && [ -f keystore/pass.txt ] || { echo "Falta keystore/: ejecuta antes ./build.sh"; exit 1; }
-gh api -X PUT "repos/$REPO/environments/release" -f "deployment_branch_policy[protected_branches]=false" \
+gh api -X PUT "repos/$REPO/environments/release" -F "deployment_branch_policy[protected_branches]=false" \
   -F "deployment_branch_policy[custom_branch_policies]=true" >/dev/null
 gh api -X POST "repos/$REPO/environments/release/deployment-branch-policies" -f name=main >/dev/null 2>&1 || true
 base64 -w0 keystore/proxima.jks | gh secret set ATALAYA_SIGNING_KEYSTORE --env release -R "$REPO"
