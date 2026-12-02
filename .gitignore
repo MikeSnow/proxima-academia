@@ -16,3 +16,4 @@ app/dist/
 *.log
 .claude/settings.local.json
 *.tsbuildinfo
+.venv/

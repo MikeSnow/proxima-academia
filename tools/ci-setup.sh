@@ -16,6 +16,8 @@ JDK="${JAVA_HOME_17:-${JAVA_HOME_17_X64:-}}"
 [ -n "$JDK" ] && [ -x "$JDK/bin/javac" ] || { echo "Falta JDK 17 (JAVA_HOME_17_X64)"; exit 1; }
 node -e 'if (+process.versions.node.split(".")[0] < 20) { console.error("Node " + process.version + ": hace falta 20+"); process.exit(1) }'
 # las katas de Python se comprueban con numpy
-python3 -c "import numpy" 2>/dev/null || python3 -m pip install --quiet --user numpy
+# (en un venv: los tests ejecutan Python con -I, que ignora los paquetes instalados con --user)
+[ -x .venv/bin/python ] || python3 -m venv .venv
+.venv/bin/python -c "import numpy" 2>/dev/null || .venv/bin/pip install --quiet numpy
 (cd app && npm ci --no-audit --no-fund)
-echo "SDK $SDK · JDK $JDK · Node $(node --version) · $(python3 --version)"
+echo "SDK $SDK · JDK $JDK · Node $(node --version) · $(.venv/bin/python --version) con numpy"
