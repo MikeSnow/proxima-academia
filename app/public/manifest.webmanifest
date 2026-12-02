@@ -1,0 +1,15 @@
+{
+  "name": "Próxima · Academia RPO",
+  "short_name": "Próxima",
+  "description": "Curso interactivo de robótica, astrodinámica, control y estimación para simuladores RPO.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070d1c",
+  "theme_color": "#060b18",
+  "lang": "es",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
