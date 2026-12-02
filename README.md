@@ -92,3 +92,6 @@ Cada kata tiene un editor con **Python integrado en la propia app** (Pyodide: CP
 - `atalaya.toml`, `.github/`: comprobación diaria y release manual con Atalaya (repo privado `MikeSnow/proxima-academia`, público `MikeSnow/proxima-academia-releases`)
 - `datos/`: exportaciones del progreso (JSON) si quieres guardarlas
 - `bitacora.md`: diario de sesiones (skill `/bitacora`)
+
+## Contacto
+¿Dudas, errores en el temario o ideas para nuevas lecciones? Abre una [issue](https://github.com/MikeSnow/proxima-academia/issues) o escríbeme a través de mi [perfil de GitHub](https://github.com/MikeSnow).
