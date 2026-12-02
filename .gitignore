@@ -1,0 +1,18 @@
+# Clave de firma: NUNCA al repositorio
+keystore/
+*.jks
+*.keystore
+pass.txt
+
+# Compilación
+build/
+dist/
+*.apk
+*.idsig
+node_modules/
+app/dist/
+
+# Locales
+*.log
+.claude/settings.local.json
+*.tsbuildinfo
