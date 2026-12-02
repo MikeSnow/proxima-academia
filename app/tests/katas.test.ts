@@ -8,8 +8,13 @@ import path from 'node:path';
 import { CURRICULUM } from '../src/data/curriculum';
 import { checkOutput } from '../src/lib/python';
 
-const venv = path.resolve('..', '..', '..', '.venv', 'Scripts', 'python.exe');
-const PY = fs.existsSync(venv) ? venv : process.platform === 'win32' ? 'python' : 'python3';
+// Python con numpy: el .venv del proyecto de la estación (Windows), el .venv del repo (CI) o el del sistema
+const candidates = [
+  path.resolve('..', '..', '..', '.venv', 'Scripts', 'python.exe'),
+  path.resolve('..', '.venv', 'bin', 'python'),
+  path.resolve('..', '.venv', 'Scripts', 'python.exe'),
+];
+const PY = candidates.find((c) => fs.existsSync(c)) ?? (process.platform === 'win32' ? 'python' : 'python3');
 function run(code: string) {
   const f = path.join(os.tmpdir(), `kata-${Math.random().toString(36).slice(2)}.py`);
   fs.writeFileSync(f, code, 'utf-8');
