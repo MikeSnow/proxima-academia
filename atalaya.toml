@@ -1,0 +1,79 @@
+# Atalaya: qué se vigila de esta app. Referencia: docs/atalaya-toml.md en MikeSnow/atalaya.
+
+[app]
+id = "proxima"
+name = "Próxima"
+description = "Curso interactivo de robótica, astrodinámica, control y estimación para simuladores RPO (web y APK)"
+
+[repo]
+provider = "github"
+code = "MikeSnow/proxima-academia"
+releases = "MikeSnow/proxima-academia-releases"
+default_branch = "main"
+
+[[setup]]
+name = "node, numpy y sdk de android"
+run = "bash tools/ci-setup.sh"
+timeout = 900
+
+# Física, calibración de los retos, KaTeX de todo el temario, ejercicios generados y katas de Python
+[[checks]]
+name = "tests"
+run = "cd app && npm test"
+timeout = 1200
+
+[[checks]]
+name = "tipos y web"
+run = "cd app && npx tsc --noEmit -p . && npm run build"
+timeout = 600
+
+[[checks]]
+name = "apk"
+run = "SKIP_WEB=1 bash build.sh"
+timeout = 900
+
+# Manual: fusionar no publica; los cambios se acumulan hasta «Publicar» (dashboard o /publicar).
+# Publica el APK firmado en MikeSnow/proxima-academia-releases (la app avisa sola de versiones nuevas)
+# y la web en GitHub Pages del mismo repo.
+[release]
+title = "Próxima {version}"
+artifacts = ["dist/Proxima-*.apk"]
+# certificado con el que se firman las versiones publicadas: si no coincide, no se publica
+apk_cert_sha256 = "56d9212af5d79ba7b63219565a12bf88b0aa29bb4aca44ac53121340f95092ce"
+mode = "manual"
+notes_footer = "Web: https://mikesnow.github.io/proxima-academia-releases/ · Android: instala Proxima-{version}.apk (la app avisa de las versiones nuevas)."
+
+[[release.version]]
+file = "build.sh"
+pattern = "VERSION_NAME={version}"
+
+[[release.version]]
+file = "build.sh"
+pattern = "VERSION_CODE={code}"
+
+[[release.version]]
+file = "android/src/com/mkgar/proxima/MainActivity.java"
+pattern = 'static final String VERSION = "{version}";'
+
+[[release.version]]
+file = "app/package.json"
+pattern = '"version": "{version}",'
+
+[[release.build]]
+name = "apk firmado"
+run = "bash tools/ci-firma.sh && bash tools/ci-apk.sh"
+timeout = 900
+
+[[release.after]]
+name = "web en github pages"
+run = "python3 -I tools/publicar_web.py --no-build"
+timeout = 600
+
+[agent]
+enabled = true
+label = "agente"
+max_runs_per_day = 3
+forbidden_paths = ["keystore/"]
+
+[notify]
+telegram = true
