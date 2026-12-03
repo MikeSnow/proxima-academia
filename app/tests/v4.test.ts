@@ -133,3 +133,13 @@ test('calendario .ics bien formado', () => {
   const ics = buildIcs(3, '2026-12-02');
   assert.ok(ics.startsWith('BEGIN:VCALENDAR' + String.fromCharCode(13, 10)) && ics.includes('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,SA') && ics.trim().endsWith('END:VCALENDAR'));
 });
+
+test('proyectos guiados del simulador: lecciones y escenas válidas', async () => {
+  const { PROYECTOS_SIM } = await import('../src/data/simulador');
+  const escenas = new Set(['diferencial', 'ackermann', 'dron', 'brazo', 'mesa_rpo', 'orbita_rpo', 'cuadrupedo']);
+  for (const p of PROYECTOS_SIM) {
+    assert.ok(escenas.has(p.escena), `${p.id}: escena ${p.escena}`);
+    for (const id of p.lecciones) assert.ok(LESSON_BY_ID[id], `${p.id}: lección ${id}`);
+    assert.ok(p.sinRos.length > 0 && p.conRos.length > 0);
+  }
+});

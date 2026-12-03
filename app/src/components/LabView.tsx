@@ -6,7 +6,7 @@ import { BRANCHES } from '../data/types';
 import { Btn } from './canvas';
 import { GuideCard } from './Guide';
 
-export function LabView() {
+export function LabView({ onSimulador }: { onSimulador?: () => void }) {
   const [open, setOpen] = useState<Lab | null>(null);
   if (open) {
     const Sim = SIMS[open.sim];
@@ -48,6 +48,14 @@ export function LabView() {
           forma más rápida de pasar de «me lo sé» a «lo entiendo».
         </p>
       </div>
+      {onSimulador && (
+        <button onClick={onSimulador} className="card p-4 w-full text-left border-sky-400/40 hover:border-sky-300 transition">
+          <div className="text-sm font-semibold text-sky-200">¿Quieres ir más allá? Dársena, el simulador completo →</div>
+          <div className="text-xs text-slate-400 mt-1">
+            Física 3D, sensores con ruido y retardo, robots móviles, un brazo con pinza y el laboratorio RPO, con proyectos guiados y conexión con ROS 2.
+          </div>
+        </button>
+      )}
       <div className="grid gap-4 md:grid-cols-2">
         {LABS.map((l) => (
           <button key={l.sim + (l.mode ?? '')} onClick={() => setOpen(l)} className="card p-5 text-left hover:border-teal-400/60 transition hover:-translate-y-0.5 space-y-2">

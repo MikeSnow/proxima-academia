@@ -37,6 +37,7 @@ Cada kata tiene un editor con **Python integrado en la propia app** (Pyodide: CP
 - **Pistas graduadas en las katas**: la idea, la fórmula y casi el código (`app/src/data/kataHints.ts`).
 - **Práctica**: ejercicios con números aleatorios para todas las lecciones, sin fin (`app/src/data/exercises.ts`).
 - **Laboratorio** (pestaña propia): un patio de juegos libre por bloque. Laboratorio de sistemas (planta, integrador, PID/LQR, Kalman, ruido, polos), taller del brazo 3D con tabla DH editable, arenero orbital con varios satélites y consola de operaciones RPO con seguridad pasiva.
+- **Simulador** (pestaña propia): Dársena, el simulador de robótica y RPO (submódulo `simulador/`, repo [MikeSnow/darsena](https://github.com/MikeSnow/darsena)), dentro de la web y del APK, con 6 proyectos guiados: sesgo de una IMU, deriva de la odometría, Nav2 con SLAM, brazo con MoveIt, acople en la mesa de aire y guiado de Hill en órbita. Cada uno se puede hacer en el navegador (grabando los datos con su verdad) y, si se quiere, con ROS 2.
 - **Hilos comunes**: tabla de conceptos que se repiten en cada bloque (integrar un estado, marcos, Coriolis, jacobiano, PD, Kalman, optimización, restricciones, Monte Carlo).
 - **Ejemplos resueltos con desvanecimiento**: los primeros pasos se muestran y los últimos los calculas tú.
 - **Cuaderno de errores**: lo que fallas a la primera vuelve en Repaso → Errores hasta que lo aciertas; tras un fallo hay un enlace a la idea clave.
@@ -90,6 +91,7 @@ Cada kata tiene un editor con **Python integrado en la propia app** (Pyodide: CP
 - `android/`: envoltorio Android (manifiesto, `MainActivity.java`, iconos; `android/tools/iconos.py` los genera)
 - `build.sh`, `tools/`: APK, CI de Atalaya (`ci-setup.sh`, `ci-firma.sh`, `ci-apk.sh`), publicación web (`publicar_web.py`) y secretos (`configurar_secretos.sh`, lo ejecutas tú)
 - `atalaya.toml`, `.github/`: comprobación diaria y release manual con Atalaya (repo privado `MikeSnow/proxima-academia`, público `MikeSnow/proxima-academia-releases`)
+- `simulador/`: submódulo con Dársena. Tras clonar: `git submodule update --init`. `npm run build` la compila dentro de `public/simulador`; si falta, la pestaña usa la web publicada
 - `datos/`: exportaciones del progreso (JSON) si quieres guardarlas
 - `bitacora.md`: diario de sesiones (skill `/bitacora`)
 

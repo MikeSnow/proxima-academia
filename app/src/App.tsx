@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, BookMarked, BookA, Dumbbell, Flame, FlaskConical, Map as MapIcon, Network, Repeat, Rocket } from 'lucide-react';
+import { BarChart3, BookMarked, BookA, Dumbbell, Flame, FlaskConical, Map as MapIcon, Network, Bot, Repeat, Rocket } from 'lucide-react';
 import { LabView } from './components/LabView';
+import { SimulatorView } from './components/SimulatorView';
 import { ThreadsView } from './components/ThreadsView';
 import { GlossaryView } from './components/GlossaryView';
 import { PracticeView } from './components/PracticeView';
@@ -16,7 +17,7 @@ import { NotebookView } from './components/NotebookView';
 import { ProgressView } from './components/ProgressView';
 import { Btn } from './components/canvas';
 
-type Tab = 'mapa' | 'repaso' | 'practica' | 'hangar' | 'laboratorio' | 'hilos' | 'glosario' | 'cuaderno' | 'progreso';
+type Tab = 'mapa' | 'repaso' | 'practica' | 'hangar' | 'laboratorio' | 'simulador' | 'hilos' | 'glosario' | 'cuaderno' | 'progreso';
 
 export default function App() {
   const api = useProgress();
@@ -44,6 +45,7 @@ export default function App() {
     { id: 'practica', label: 'Práctica', icon: Dumbbell },
     { id: 'hangar', label: 'Hangar', icon: Rocket },
     { id: 'laboratorio', label: 'Laboratorio', icon: FlaskConical },
+    { id: 'simulador', label: 'Simulador', icon: Bot },
     { id: 'hilos', label: 'Hilos', icon: Network },
     { id: 'glosario', label: 'Glosario', icon: BookA },
     { id: 'cuaderno', label: 'Cuaderno', icon: BookMarked },
@@ -149,7 +151,9 @@ export default function App() {
         ) : tab === 'practica' ? (
           <PracticeView key={`${nav}-${practiceLesson ?? ''}`} api={api} initial={practiceLesson} />
         ) : tab === 'laboratorio' ? (
-          <LabView key={nav} />
+          <LabView key={nav} onSimulador={() => setTab('simulador')} />
+        ) : tab === 'simulador' ? (
+          <SimulatorView api={api} onOpen={open} />
         ) : tab === 'hilos' ? (
           <ThreadsView api={api} onOpen={open} />
         ) : tab === 'glosario' ? (
