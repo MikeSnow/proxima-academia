@@ -19,5 +19,7 @@ node -e 'if (+process.versions.node.split(".")[0] < 20) { console.error("Node " 
 # (en un venv: los tests ejecutan Python con -I, que ignora los paquetes instalados con --user)
 [ -x .venv/bin/python ] || python3 -m venv .venv
 .venv/bin/python -c "import numpy" 2>/dev/null || .venv/bin/pip install --quiet numpy
+# el simulador Dársena es un submódulo público: se compila dentro de la web y del APK
+git submodule update --init --depth 1 simulador
 (cd app && npm ci --no-audit --no-fund)
 echo "SDK $SDK · JDK $JDK · Node $(node --version) · $(.venv/bin/python --version) con numpy"

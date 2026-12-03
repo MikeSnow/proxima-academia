@@ -9,6 +9,11 @@
 - Pestaña Práctica: 84 tipos de ejercicio con números aleatorios. El test genera y valida 15 600.
 - Proyectos finales de tronco, robótica y espacio, cada uno con simulación y proyecto en Python verificado.
 
+## 2026-12-03 · Pestaña «Simulador» con Dársena
+- Dársena (el simulador de robótica y RPO, repo propio) entra como submódulo en `simulador/` y se compila dentro de la web y del APK. Si el submódulo no está, la pestaña usa la web publicada.
+- 6 proyectos guiados que unen lecciones y escenas: IMU, odometría, Nav2, brazo con MoveIt, acople en la mesa de aire y guiado de Hill. Cada uno tiene una parte en el navegador y otra opcional con ROS 2, y al marcarlo hecho da 40 XP.
+- El Laboratorio enlaza al simulador.
+
 ## 2026-12-02 · v4: bases, laboratorios, errores… y app en web y Android
 - Revisión pedagógica aplicada entera. Nivel 0 con vectores y matrices, derivadas e integrales y EDO; polos, Bode y retardos; brazo 3D con DH. Además: laboratorios libres por bloque, hilos comunes, ejemplos resueltos con desvanecimiento, cuaderno de errores, diario «Mi simulador», plan semanal con .ics y tarjetas de deducción. Son 47 lecciones y 42 simulaciones.
 - Los tests (58) obligaron a recalibrar dos retos: con 0,2 s de retardo, un PD no da 45° de margen y asentamiento < 4 s a la vez (se pide ≥ 40° y < 5 s). Y el semi-implícito oscila un ±11 % de energía con dt = 0,1 aunque no la gane.

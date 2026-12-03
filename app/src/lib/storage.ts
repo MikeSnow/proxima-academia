@@ -50,6 +50,7 @@ export interface Progress {
   mistakes: Mistake[];
   journal: Record<string, { done: boolean; note: string; date: string }>; // paso «en tu simulador» → hecho en el trabajo
   weekGoal: number; // días de estudio por semana
+  simProjects?: Record<string, string>; // proyecto guiado de Dársena → fecha en que se hizo
   createdAt: string;
 }
 
