@@ -64,10 +64,10 @@ name = "apk firmado"
 run = "bash tools/ci-firma.sh && bash tools/ci-apk.sh"
 timeout = 900
 
-[[release.after]]
-name = "web en github pages"
-run = "python3 -I tools/publicar_web.py --no-build"
-timeout = 600
+# La web (la misma compilación que va dentro del APK: la deja build.sh en app/dist) se publica en GitHub Pages
+# del repo de versiones con cada versión. La sube Atalaya ([pages]); a mano: python3 -m atalaya pages.
+[pages]
+dir = "app/dist"
 
 [agent]
 enabled = true
